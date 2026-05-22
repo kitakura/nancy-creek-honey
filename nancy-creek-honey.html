@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nancy Creek Honey — Inaugural Sale</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --honey: #D4820A;
+    --honey-light: #F2A92B;
+    --honey-pale: #FFF3DC;
+    --amber: #8B4A00;
+    --cream: #FDF6E9;
+    --bark: #3D2100;
+    --water: #4A7C8B;
+    --water-light: #B8D8E0;
+    --leaf: #2D5A1B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--bark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 80px;
+    overflow: hidden;
+    background: var(--honey-pale);
+  }
+
+  /* honeycomb bg */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(60deg, transparent, transparent 30px, rgba(212,130,10,.06) 30px, rgba(212,130,10,.06) 31px),
+      repeating-linear-gradient(-60deg, transparent, transparent 30px, rgba(212,130,10,.06) 30px, rgba(212,130,10,.06) 31px),
+      repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(212,130,10,.04) 30px, rgba(212,130,10,.04) 31px);
+    pointer-events: none;
+  }
+
+  /* drip at bottom */
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 60px;
+    background: var(--cream);
+    clip-path: polygon(
+      0% 100%, 4% 0%, 8% 80%, 12% 0%, 16% 70%, 20% 0%,
+      24% 90%, 28% 0%, 32% 60%, 36% 0%, 40% 85%, 44% 0%,
+      48% 75%, 52% 0%, 56% 90%, 60% 0%, 64% 65%, 68% 0%,
+      72% 80%, 76% 0%, 80% 70%, 84% 0%, 88% 85%, 92% 0%,
+      96% 75%, 100% 0%, 100% 100%
+    );
+  }
+
+  .inaugural-badge {
+    display: inline-block;
+    background: var(--honey);
+    color: #fff;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 7px 20px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .jar-icon {
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: 20px;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 8px 20px rgba(212,130,10,.3));
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    color: var(--amber);
+    margin-bottom: 12px;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--honey);
+    display: block;
+    font-size: 0.75em;
+  }
+
+  .tagline {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-style: italic;
+    color: var(--leaf);
+    margin-top: 20px;
+    max-width: 480px;
+    line-height: 1.5;
+    animation: fadeUp 0.9s 0.4s ease both;
+  }
+
+  .creek-line {
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--water), transparent);
+    margin: 28px auto;
+    border-radius: 2px;
+    animation: fadeUp 0.9s 0.5s ease both;
+  }
+
+  /* ── STORY SECTION ── */
+  .story {
+    padding: 90px 24px 80px;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-label {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--water);
+    margin-bottom: 18px;
+  }
+
+  .story h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--amber);
+    margin-bottom: 28px;
+    line-height: 1.2;
+  }
+
+  .story p {
+    font-size: 1.2rem;
+    line-height: 1.85;
+    color: #4a2e0a;
+    margin-bottom: 18px;
+  }
+
+  /* ── WHY BUY CARDS ── */
+  .reasons {
+    background: var(--bark);
+    padding: 80px 24px;
+    position: relative;
+  }
+
+  .reasons::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 0; right: 0;
+    height: 50px;
+    background: var(--cream);
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+  }
+
+  .reasons-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .reasons .section-label { color: var(--honey-light); }
+
+  .reasons h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 52px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(242,169,43,.2);
+    border-radius: 4px;
+    padding: 36px 26px;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    background: rgba(242,169,43,.1);
+  }
+
+  .card-icon { font-size: 2.4rem; margin-bottom: 14px; }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--honey-light);
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    font-size: 1rem;
+    color: rgba(253,246,233,.78);
+    line-height: 1.7;
+  }
+
+  /* ── CREEK SECTION ── */
+  .creek-section {
+    padding: 90px 24px;
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  @media (max-width: 620px) {
+    .creek-section { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  .creek-visual {
+    position: relative;
+    height: 300px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--leaf) 0%, #1a3810 50%, var(--water) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .creek-visual::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 90px;
+    background: linear-gradient(0deg, rgba(74,124,139,.6) 0%, transparent 100%);
+  }
+
+  .creek-emoji {
+    font-size: 4rem;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,.4));
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .creek-words {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: rgba(255,255,255,.85);
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .creek-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--amber);
+    font-weight: 400;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .creek-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4a2e0a;
+    margin-bottom: 14px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--honey) 0%, var(--honey-light) 50%, #e89a10 100%);
+    padding: 80px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝';
+    position: absolute;
+    top: 14px; left: 0; right: 0;
+    font-size: 1.5rem;
+    opacity: 0.25;
+    letter-spacing: 1.5em;
+    animation: scroll-bees 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes scroll-bees {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--bark);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .cta-section h2 em {
+    font-style: italic;
+    display: block;
+    font-size: 0.65em;
+    font-weight: 400;
+  }
+
+  .cta-section p {
+    font-size: 1.2rem;
+    color: rgba(61,33,0,.8);
+    max-width: 500px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+
+  .price-tag {
+    display: inline-block;
+    background: var(--bark);
+    color: var(--honey-light);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    padding: 18px 40px;
+    border-radius: 3px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    letter-spacing: 0.02em;
+  }
+
+  .price-tag span {
+    font-size: 0.55em;
+    display: block;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    font-family: 'Libre Baskerville', serif;
+    margin-bottom: 4px;
+  }
+
+  .cta-note {
+    font-size: 0.95rem !important;
+    font-style: italic;
+    opacity: 0.7;
+    margin-top: 12px !important;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bark);
+    color: rgba(253,246,233,.55);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 0.9rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+
+  footer strong { color: var(--honey-light); font-style: normal; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="inaugural-badge">✦ Inaugural Sale — Limited Bottles Available ✦</div>
+  <div class="jar-icon">🍯</div>
+  <h1>Nancy Creek<em>Honey</em></h1>
+  <div class="creek-line"></div>
+  <p class="tagline">Raw. Local. Wildflower-kissed.<br>Straight from the hive — to your neighborhood table.</p>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <p class="section-label reveal">Our Story</p>
+  <h2 class="reveal">Born right here, where the creek runs</h2>
+  <p class="reveal">Named for the gentle waters of Nancy Creek that wind through our neighborhood, this honey is as local as it gets. Our bees forage the wildflowers, clover, and blooms along these very banks — the same ones you walk past on your morning stroll.</p>
+  <p class="reveal">Every bottle is a taste of <em>this</em> place. Not a factory. Not a warehouse. Your neighborhood — bottled.</p>
+</section>
+
+<!-- WHY BUY -->
+<section class="reasons">
+  <div class="reasons-inner">
+    <p class="section-label">Why Nancy Creek Honey</p>
+    <h2 class="reveal">Good reasons to grab a bottle</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-icon">📍</div>
+        <h3>Hyper-Local</h3>
+        <p>Produced within our own neighborhood. Your purchase supports a neighbor, not a corporation.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🌿</div>
+        <h3>Raw & Pure</h3>
+        <p>No additives, no heating, no blending. Just honey, exactly as the bees made it — nutrients and all.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🐝</div>
+        <h3>Helps Local Bees</h3>
+        <p>Buying local honey supports healthy, thriving hives right here — good for our gardens and ecosystem.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">🎁</div>
+        <h3>Perfect Gift</h3>
+        <p>A bottle of honey makes a beautiful, meaningful gift that tells a story — one with your neighborhood's name on it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREEK SECTION -->
+<section style="padding: 20px 0; background: var(--cream);">
+<div class="creek-section">
+  <div class="creek-visual reveal">
+    <div class="creek-emoji"></div>
+    <div class="creek-words">Nancy Creek</div>
+  </div>
+  <div class="creek-text">
+    <h2 class="reveal">A name that means something</h2>
+    <p class="reveal">Nancy Creek has shaped this neighborhood for generations. It's where kids catch crawdads, where herons stand quietly at dawn, where the trees go gold every October.</p>
+    <p class="reveal">Now its name is on a jar of honey — a small tribute to the natural world flowing right outside our doors.</p>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Get Your Bottle<em>While supplies last</em></h2>
+  <p>This is our very first sale — a small batch, crafted with care. Once these bottles are gone, the next harvest is a season away.</p>
+  <div class="price-tag">
+    <span>Starting at</span>
+    Ask your neighbor for pricing!
+  </div>
+  <br>
+  <p class="cta-note">🐝 Neighbors get first pick — spread the word!</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Nancy Creek Honey</strong> &nbsp;·&nbsp; Locally harvested with love &nbsp;·&nbsp; Inaugural batch
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
